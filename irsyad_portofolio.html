@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irsyad Satriani - Portofolio</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        transition: background 0.5s, color 0.5s;
+        background: #f9f9f9;
+        color: #222;
+    }
+
+    /* Navbar */
+    .navbar {
+        background: #fff;
+        text-align: left;
+        padding: 15px 30px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .nav-left a {
+        text-decoration: none;
+        color: #000;
+        margin-right: 25px;
+        font-weight: bold;
+        font-size: 16px;
+        transition: color 0.3s, border-color 0.3s;
+    }
+    .nav-left a:hover, .nav-left a.active {
+        color: #3366ff;
+        border-bottom: 2px solid #3366ff;
+        padding-bottom: 4px;
+    }
+    .navbar span {
+        color: #3366ff;
+        font-weight: bold;
+        font-size: 17px;
+        margin-right: 10px;
+    }
+	
+	.logo {
+    height: 40px;
+    vertical-align: middle;
+    margin-right: 15px;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+.logo:hover {
+    transform: scale(1.1);
+}
+
+
+    /* Toggle Dark Mode (Switch Style) */
+    .dark-mode-toggle {
+        position: relative;
+        width: 50px;
+        height: 26px;
+        background-color: #ccc;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    .dark-mode-toggle::before {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        background-color: white;
+        border-radius: 50%;
+        transition: transform 0.3s;
+    }
+
+    body.dark .dark-mode-toggle {
+        background-color: #3366ff;
+    }
+
+    body.dark .dark-mode-toggle::before {
+        transform: translateX(24px);
+    }
+
+    /* Halaman */
+    .page {
+        display: none;
+        animation: fade 0.6s ease;
+        padding: 60px 10%;
+        min-height: 80vh;
+    }
+    .active-page {
+        display: block;
+    }
+
+    @keyframes fade {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    /* HOME */
+    .container {
+        width: 90%;
+        max-width: 1000px;
+        margin: 60px auto;
+        padding: 40px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 80px;
+    }
+    .left {flex:1; padding-right:30px;}
+    .left h1 {font-size:45px; line-height:1.2; margin-bottom:10px;}
+    .left h1 span {color:#3366ff;}
+   .left h2 {
+    font-size: 24px;
+    color: #333;
+    transition: color 0.5s;
+}
+
+body.dark .left h2 {
+    color: #e0e0ff; /* warna lebih terang agar terlihat di mode gelap */
+    text-shadow: 0 0 6px rgba(51,102,255,0.4); /* efek lembut biar tetap elegan */
+}
+
+    .btn {
+        background:#3366ff;
+        color:#fff;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:6px;
+        display:inline-block;
+        margin-top:20px;
+        transition: background 0.3s;
+    }
+    .btn:hover {background:#0033cc;}
+    .social {margin-top:30px;}
+    .social img {width:35px; margin-right:12px; vertical-align:middle; transition:transform 0.2s;}
+    .social img:hover {transform:scale(1.2);}
+    .right {flex:1; text-align:center; margin-left:40px;}
+    .photo-shape {
+        background:#3366ff;
+        width:300px; height:300px;
+        border-radius:50% 50% 40% 60%;
+        display:flex; align-items:center; justify-content:center;
+        margin:auto;
+    }
+    .photo-shape img {
+        width:240px; height:240px; object-fit:cover; border-radius:50%;
+    }
+
+    /* ABOUT */
+    .about-section {
+        max-width: 800px;
+        margin: auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        line-height: 1.8;
+    }
+    .about-section h2 {
+        color: #3366ff;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+    .about-section p strong {
+        color: #333;
+    }
+    .about-buttons {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    /* PORTOFOLIO */
+    .portfolio-section {
+        max-width: 1000px;
+        margin: auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .portfolio-section h2 {
+        color: #3366ff;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .portfolio-section img, video, iframe {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 10px;
+        display: block;
+        margin: 15px auto;
+    }
+	 .foto-hobi {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .baris-foto {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+        }
+
+        .baris-foto img {
+            width: 45%;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .deskripsi-foto {
+            font-style: italic;
+            color: #444;
+            margin-bottom: 25px;
+        }
+	
+	/* ASK ME */
+    .ask-section {
+        max-width: 600px;
+        margin: auto;
+        background: #fff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .ask-section h2 {
+        text-align: center;
+        color: #3366ff;
+        margin-bottom: 25px;
+    }
+    form label {
+        display: block;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+    form input, form textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-top: 5px;
+        font-family: inherit;
+    }
+    form button {
+        background: #3366ff;
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    form button:hover {
+        background: #0033cc;
+    }
+    #status-msg {
+        margin-top: 15px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    /* MODE GELAP */
+    body.dark {
+        background: #121212;
+        color: #f1f1f1;
+    }
+    body.dark .navbar {
+        background: #1e1e1e;
+        box-shadow: none;
+    }
+    body.dark .nav-left a {color: #e6e6e6;}
+    body.dark .nav-left a.active {
+        color: #66a3ff;
+        border-bottom: 2px solid #66a3ff;
+    }
+    body.dark .about-section, body.dark .portfolio-section {
+        background: #1c1c1c;
+        color: #f1f1f1;
+        box-shadow: 0 0 10px rgba(255,255,255,0.05);
+    }
+    body.dark .about-section h2,
+    body.dark .portfolio-section h2 {
+        color: #66a3ff;
+    }
+    body.dark .about-section p strong {
+        color: #fff;
+    }
+    body.dark .btn {
+        background: #3366ff;
+        color: #fff;
+    }
+    body.dark .btn:hover {
+        background: #0047cc;
+    }
+
+    /* RESPONSIVE */
+    @media screen and (max-width: 768px) {
+        .container {
+            flex-direction: column;
+            text-align: center;
+            gap: 40px;
+        }
+        .left {padding-right: 0;}
+        .left h1 {font-size: 32px;}
+        .left h2 {font-size: 18px;}
+        .photo-shape {width: 220px; height: 220px;}
+        .photo-shape img {width: 180px; height: 180px;}
+        .navbar {
+            flex-direction: column;
+            text-align: center;
+            padding: 10px;
+        }
+        .nav-left a {
+            display: inline-block;
+            margin: 8px 12px;
+            font-size: 15px;
+        }
+        .about-section, .portfolio-section {
+            padding: 20px;
+            margin: 20px;
+        }
+        iframe {
+            width: 100%;
+            height: 200px;
+        }
+        .btn {padding: 10px 18px; font-size: 14px;}
+        .social img {width: 30px; margin-right: 8px;}
+    }
+</style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-left">
+			<img src="WhatsApp Image 2025-10-14 at 19.25.46_dbc5ec60.jpg" alt="Logo Irsyad" class="logo">
+
+            <a href="#" class="nav-item active" onclick="showPage('home', this)">Home</a>
+            <a href="#" class="nav-item" onclick="showPage('about', this)">About</a>
+            <a href="#" class="nav-item" onclick="showPage('portfolio', this)">Portofolio</a>
+			<a href="#" class="nav-item" onclick="showPage('ask', this)">Ask Me</a>
+
+        </div>
+        <div class="nav-right">
+            <span>Irsyad Satriani</span>
+            <div class="dark-mode-toggle" onclick="toggleDark()"></div>
+        </div>
+    </div>
+
+    <!-- HOME -->
+    <div id="home" class="page active-page">
+        <div class="container">
+            <div class="left">
+                <h1>Halo, saya <span>Irsyad</span></h1>
+                <h2>Selamat datang di portofolio saya!</h2>
+                <a href="#" class="btn" onclick="showPage('about')">Next</a>
+                <div class="social">
+                    <a href="https://www.instagram.com/irsyadsatriani/" target="_blank"><img src="174855.png" alt="Instagram"></a>
+                    <a href="https://www.tiktok.com/@bknirsyd" target="_blank"><img src="3046121.png" alt="TikTok"></a>
+                    <a href="https://wa.me/6282120742979" target="_blank"><img src="4423697.png" alt="WhatsApp"></a>
+                </div>
+            </div>
+            <div class="right">
+                <div class="photo-shape">
+                    <img src="WhatsApp Image 2025-10-11 at 19.16.58_9b1b6e6e.jpg" alt="Foto Irsyad">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="page">
+        <div class="about-section">
+            <h2>Tentang Saya</h2>
+            <p><strong>Nama:</strong> Muhammad Irsyad Satriani</p>
+            <p><strong>Status:</strong> Mahasiswa</p>
+            <p><strong>Jurusan & Program Studi:</strong> Informatika (Mobile Apps Software Engineering)</p>
+            <p><strong>Kontak:</strong> 082120742979 / muhammadirsyadsatriani@gmail.com</p>
+            <div class="about-buttons">
+                <a href="#" class="btn" onclick="showPage('home')">← Kembali ke Beranda</a>
+                <a href="#" class="btn" onclick="showPage('portfolio')">Lihat Portofolio →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTOFOLIO -->
+    <div id="portfolio" class="page">
+        <div class="portfolio-section">
+            <h2>Latar Belakang</h2>
+            <p>Halo! Saya Irsyad Satriani, seseorang yang memiliki minat besar dalam pengembangan diri dan dunia digital kreatif.  
+Sejak kecil, saya selalu tertarik dengan hal-hal yang berhubungan dengan teknologi, desain, dan seni.  
+Ketertarikan tersebut mendorong saya untuk terus belajar dan beradaptasi dengan berbagai perkembangan zaman.  
+
+Dalam perjalanan saya, saya terbiasa bekerja dengan tekun, berusaha memahami setiap detail, dan terus mencari cara baru untuk menyelesaikan masalah secara efisien.  
+Bagi saya, setiap tantangan adalah kesempatan untuk belajar dan tumbuh.  
+
+Saya percaya bahwa konsistensi, rasa ingin tahu, dan kerja sama yang baik adalah kunci untuk mencapai hasil terbaik.  
+Karena itu, saya selalu berusaha menciptakan karya yang tidak hanya fungsional, tetapi juga memiliki nilai estetika dan makna.</p>
+
+            <h2>Tujuan Karir</h2>
+            <p>Tujuan karir saya adalah menjadi seseorang yang mampu memberikan dampak positif melalui karya dan keahlian saya di bidang teknologi dan pengembangan web.  
+Saya ingin terus berkembang dalam lingkungan profesional yang mendorong kolaborasi, inovasi, dan kreativitas.  
+
+Dalam jangka panjang, saya berharap dapat menciptakan atau bergabung dalam proyek yang tidak hanya bermanfaat bagi diri saya, tetapi juga bagi masyarakat luas — terutama dalam memanfaatkan teknologi untuk mempermudah kehidupan.</p>
+
+            <h2>Hobi</h2>
+            <p>Di luar kegiatan akademik dan pekerjaan, saya senang menyalurkan kreativitas melalui berbagai hobi.  
+Saya menikmati bermain musik, terutama saat memainkan alat musik sebagai cara menenangkan pikiran dan mengekspresikan diri.  
+Selain itu, saya juga suka berolahraga dan melakukan kegiatan luar ruangan, karena menurut saya keseimbangan antara aktivitas fisik dan mental itu penting.  
+Bagi saya, hobi bukan hanya hiburan, tetapi juga sumber inspirasi untuk terus menciptakan ide-ide baru.</p>
+
+          <h2>Foto Hobi</h2>
+<div class="foto-hobi">
+    <!-- Baris 1 -->
+    <div class="baris-foto">
+        <img src="WhatsApp Image 2025-10-11 at 21.54.42_80416566.jpg" alt="Hobi 1">
+        <img src="WhatsApp Image 2025-10-11 at 22.02.26_127853e8.jpg" alt="Hobi 2">
+    </div>
+    <p class="deskripsi-foto">Menikmati waktu dengan musik dan kegiatan santai di luar ruangan.</p>
+
+    <!-- Baris 2 -->
+    <div class="baris-foto">
+        <img src="foto3.jpg" alt="Hobi 3">
+        <img src="foto4.jpg" alt="Hobi 4">
+    </div>
+    <p class="deskripsi-foto">Berolahraga dan menjelajahi tempat baru bersama teman-teman.</p>
+
+    <!-- Baris 3 -->
+    <div class="baris-foto">
+        <img src="foto5.jpg" alt="Hobi 5">
+        <img src="foto6.jpg" alt="Hobi 6">
+    </div>
+    <p class="deskripsi-foto">Menikmati waktu membaca dan mengembangkan ide kreatif.</p>
+</div>
+
+
+
+            <div class="section">
+                <h2>Video Saat Bermain Musik</h2>
+                <div class="video">
+                    <iframe src="https://www.youtube.com/embed/jnwoV6UnBYw?si=0W6jo0pMzgO_s74S" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	<!-- ASK ME -->
+    <div id="ask" class="page">
+        <div class="ask-section">
+            <h2>Ask Me — Kirim Pesan atau Laporan Error</h2>
+            <form id="askForm">
+    <input type="text" name="title" placeholder="Judul pesan (opsional)" required>
+    <input type="text" name="name" placeholder="Nama Anda" required>
+    <input type="email" name="email" placeholder="Email Anda" required>
+    <textarea name="message" placeholder="Tuliskan pesan Anda..." required></textarea>
+    <button type="submit">Kirim Pesan</button>
+  </form>
+			<p id="status-msg"></p>
+
+        </div>
+    </div>
+	
+	
+<!-- Script EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+    emailjs.init("frKhCrhgJtAE2hALu"); // Ganti dengan PUBLIC KEY kamu
+})();
+
+const form = document.getElementById("askForm");
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    emailjs.sendForm("service_i4biorh", "template_srhw9pl", this)
+        .then(() => {
+            document.getElementById("status-msg").innerText = "✅ Pesan berhasil dikirim!";
+            form.reset();
+        }, (error) => {
+            document.getElementById("status-msg").innerText = "❌ Gagal mengirim pesan. Coba lagi.";
+            console.error("EmailJS Error:", error);
+        });
+});
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    document.getElementById(pageId).classList.add('active-page');
+    document.querySelectorAll('.nav-item').forEach(a => a.classList.remove('active'));
+    const activeLink = document.querySelector(`.nav-item[onclick*="${pageId}"]`);
+    if (activeLink) activeLink.classList.add('active');
+}
+function toggleDark() {
+    document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
